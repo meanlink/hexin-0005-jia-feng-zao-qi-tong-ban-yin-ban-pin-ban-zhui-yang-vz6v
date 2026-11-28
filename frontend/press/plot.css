@@ -1,0 +1,28 @@
+.plot-shell { margin: .2rem 0 .4rem; }
+.plot-axis { font-size: .79rem; color: var(--muted); margin-block: .5rem; }
+.density-plot {
+  height: clamp(13rem, 25vw, 21rem); position: relative; border: 1px solid var(--reference);
+  background-color: var(--surface);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 12.5% 16.66%;
+}
+.density-dot {
+  position: absolute; top: var(--y); left: var(--x); border: 1px solid var(--ink);
+  padding: 0; width: .75rem; height: .75rem; border-radius: 50%;
+  background: var(--paper); transform: translate(-50%, -50%); z-index: 1;
+}
+.density-dot:hover, .density-dot[aria-current] { transform: translate(-50%, -50%) scale(1.35); z-index: 3; }
+.density-dot[aria-current] { outline: 2px solid var(--ink); outline-offset: 3px; }
+.density-dot.g0 { background: oklch(60% .16 42); }
+.density-dot.g1 { background: oklch(58% .13 135); }
+.density-dot.g2 { background: oklch(64% .14 72); }
+.density-dot.g3 { background: oklch(51% .09 255); }
+.density-dot.noise { background: var(--ink); }
+.density-dot.noise::after { content: "×"; position: absolute; inset: -.35rem -.05rem; color: var(--paper); font-weight: 700; }
+.reach-strip { display: flex; align-items: end; height: 2.25rem; border-block: 1px solid var(--reference); }
+.reach-strip div { flex: 1; height: 100%; display: flex; align-items: end; padding-inline: min(.15rem, .5vw); }
+.reach-strip span { display: block; width: 100%; height: var(--reach); background: var(--reference); }
+.reach-caption { font-size: .79rem; color: var(--muted); }
+.imprint-tabs { display: flex; padding: 0; list-style: none; gap: .32rem; flex-wrap: wrap; }
+.imprint-tabs button { font-size: .78rem; background: var(--surface); color: var(--ink); border-color: var(--line); }

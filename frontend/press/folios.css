@@ -1,0 +1,21 @@
+.plate-tag {
+  position: relative; margin: 0 0 1.2rem; min-height: 8rem; padding: .9rem 2.75rem .6rem 1rem;
+  background: var(--stained); border: 1px solid var(--reference); outline: 1px solid var(--reference); outline-offset: -5px;
+}
+.plate-tag figcaption { display: flex; color: var(--muted); gap: .5rem; flex-wrap: wrap; align-items: baseline; }
+.plate-tag h2 { margin: .6rem 0 .35rem; }
+.plate-tag p { margin-bottom: .6rem; }
+.registration-mark { position: absolute; width: 1.6rem; height: 1.6rem; border: 1px solid var(--accent); border-radius: 50%; right: .8rem; top: .9rem; }
+.registration-mark::before, .registration-mark::after { position: absolute; content: ""; background: var(--accent); }
+.registration-mark::before { width: 120%; height: 1px; top: 50%; left: -10%; }
+.registration-mark::after { height: 120%; width: 1px; left: 50%; top: -10%; }
+.folio { position: relative; display: grid; grid-template-columns: minmax(108px, .7fr) 1.3fr; gap: 1rem; padding: .75rem 0; border-block-start: 1px solid var(--reference); margin-bottom: .65rem; }
+.folio-block { display: flex; flex-direction: column; justify-content: space-between; gap: .6rem; padding: .75rem; border: 3px double var(--accent); background: var(--stained); color: var(--ink); }
+.folio-block span { font-size: .81rem; color: var(--accent); }
+.folio-block strong { font: 400 clamp(1.13rem, 1.85vw, 1.8rem) var(--heading-font); overflow-wrap: anywhere; }
+.folio-description { min-width: 0; padding-block: .45rem; overflow-wrap: anywhere; }
+.folio-description p { margin: .25rem 0; }
+.folio-warning { color: var(--accent); font-weight: 700; }
+.book-cover { border: 3px double var(--accent); padding: 1.35rem; margin-bottom: 1.15rem; background: var(--stained); }
+.book-cover h2 { margin: .35rem 0; font-size: clamp(1.9rem, 4vw, 3.6rem); }
+.book-cover span { color: var(--accent); }
