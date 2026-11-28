@@ -48,16 +48,27 @@ def seed(db):
             """SELECT * FROM impressions WHERE plate_code = 'C-21' AND LEFT(code, 2) = 'A-'
                ORDER BY code""",
         )
-        for row in group_signatures(historic_samples):
+        signature = {row["sample_code"]: row for row in group_signatures(historic_samples)}
+        for row in signature.values():
             db.execute(
                 """INSERT INTO print_groups (plate_code, sample_code, revision, label, reach, order_index)
                    VALUES ('C-21', %s, 5, %s, %s, %s) ON CONFLICT (plate_code, sample_code, revision) DO NOTHING""",
                 (row["sample_code"], row["label"], row["reach"], row["order_index"]),
             )
+        first = historic_samples[0]
+        frozen = signature[first["code"]]
         db.execute(
-            """INSERT INTO binder_entries (binder_code, plate_code, sample_code, revision, note)
-               VALUES ('B-22','C-21','A-01',5,'前班棉纸，位移刻度另存原盒')
-               ON CONFLICT (binder_code, plate_code) DO NOTHING"""
+            """INSERT INTO binder_entries
+                   (binder_code, plate_code, sample_code, revision, note,
+                    snap_title, snap_rack, snap_width_mm, snap_height_mm,
+                    snap_depth_um, snap_lateral_mm, snap_pin_mm, snap_paper,
+                    snap_label, snap_reach, snap_cluster_revision)
+               VALUES ('B-22','C-21',%s,5,'前班棉纸，位移刻度另存原盒',
+                       '河堤木桩','铜柜 2-下',134,160,
+                       %s,%s,%s,%s,%s,%s,5)
+               ON CONFLICT (binder_code, plate_code) DO NOTHING""",
+            (first["code"], first["depth_um"], first["lateral_mm"], first["pin_mm"],
+             first["paper"], frozen["label"], frozen["reach"]),
         )
     return {
         name: db.one(f"SELECT COUNT(*) AS n FROM {name}")["n"]

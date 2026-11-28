@@ -10,6 +10,8 @@ export const pressApi = {
   addPlate: form => api("/plates", post(form)),
   addSample: (code, form) => api(platePath(code) + "/impressions", post(form)),
   group: async code => pollJob((await api(platePath(code) + "/density", post())).job_id),
+  reassign: (plate, sample, form) => api(
+    platePath(plate) + "/impressions/" + encodeURIComponent(sample) + "/reassign", post(form)),
   books: () => api("/binders"),
   book: code => api(bookPath(code)),
   addBook: form => api("/binders", post(form)),

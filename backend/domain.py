@@ -7,8 +7,9 @@ from platework.binding import add_binder, binder_by_code, binders, entries, issu
 from platework.demo import seed
 from platework.grouping import combined_rows, group_job, launch_source
 from platework.models import BinderState
+from platework.reassign import reassign
 from platework.sampling import add_plate, add_sample, plate_by_code, plates
-from platework.schemas import BinderForm, EntryForm, ImpressionForm, PlateForm
+from platework.schemas import BinderForm, EntryForm, ImpressionForm, PlateForm, ReassignForm
 
 router = APIRouter(dependencies=[Depends(access())])
 write = access("operator", "admin")
@@ -45,6 +46,12 @@ def calculate(code: str):
     with tx() as db:
         payload = launch_source(db, code)
     return {"job_id": enqueue("press-density", payload)}
+
+
+@router.post("/plates/{code}/impressions/{sample}/reassign")
+def reassign_impression(code: str, sample: str, form: ReassignForm, actor=Depends(access("admin"))):
+    with tx() as db:
+        return reassign(db, code, sample, form.to_plate, actor["email"], form.request_id)
 
 
 @router.get("/binders")
